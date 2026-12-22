@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "Training-Free Sparse Multimodal Tokenizers: Pre-Backbone Saliency, Spectral-Flux, and Cached-KV Delta-Fovea Gating for Vision, Audio, and Video"
+title: "sxlvia Technical Reports & Papers (Sparse Multimodal Tokenizers, SCL-RSI)"
 message: "If you use these tokenizers, benchmarks, or technical reports, please cite them as below."
 type: software
 authors:

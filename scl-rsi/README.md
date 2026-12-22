@@ -2,7 +2,9 @@
 
 **Continuous-Time World Modeling, Monotonic Adaptive Loop Depth, and Frontier Coding Agents**
 
-*Author:* **sxlvia** ([@qt715](https://github.com/qt715)) · *Version:* Technical Report v1 (December 2026)  
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25544415.svg)](https://doi.org/10.5281/zenodo.25544415)
+
+*Author:* **sxlvia** ([@qt715](https://github.com/qt715)) · *Version:* Technical Report v1 (December 2026) · *DOI:* [`10.5281/zenodo.25544415`](https://doi.org/10.5281/zenodo.25544415)  
 *Artifacts:* [**Read PDF (`paper.pdf`)**](./paper.pdf) · [Typst Source (`paper.typ`)](./paper.typ) · [Reference Code (`code/`)](./code/) · [Verified Results (`results/`)](./results/)
 
 ---
