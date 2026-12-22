@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Training-Free Sparse Multimodal Tokenizers: Pre-Backbone Saliency, Spectral-Flux, and Cached-KV Delta-Fovea Gating for Vision, Audio, and Video"
+message: "If you use these tokenizers, benchmarks, or technical reports, please cite them as below."
+type: software
+authors:
+  - alias: "sxlvia"
+    name: "sxlvia"
+repository-code: "https://github.com/qt715/papers"
+url: "https://github.com/qt715/papers/tree/main/sparse-multimodal-tokenizers"
+license: MIT
+date-released: "2026-12-22"
+preferred-citation:
+  type: article
+  authors:
+    - alias: "sxlvia"
+      name: "sxlvia"
+  title: "Training-Free Sparse Multimodal Tokenizers: Pre-Backbone Saliency, Spectral-Flux, and Cached-KV Delta-Fovea Gating for Vision, Audio, and Video"
+  year: 2026
+  url: "https://github.com/qt715/papers/tree/main/sparse-multimodal-tokenizers"

@@ -1,0 +1,151 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "depth": 32,
+  "scenes": {
+    "game_sfx_30s": {
+      "dense": {
+        "kept_tokens": 375,
+        "keep_ratio": 1.0,
+        "gpu_ms": 10.02,
+        "mask_ms": 0.01,
+        "speedup": 1.0,
+        "event_recall": 1.0,
+        "event_cos": 1.0
+      },
+      "sparse_c03_default": {
+        "kept_tokens": 159,
+        "keep_ratio": 0.424,
+        "gpu_ms": 9.8,
+        "mask_ms": 10.15,
+        "speedup": 0.5,
+        "event_recall": 1.0,
+        "event_cos": 0.9967
+      },
+      "sparse_c03_tight": {
+        "kept_tokens": 131,
+        "keep_ratio": 0.3493,
+        "gpu_ms": 9.59,
+        "mask_ms": 1.84,
+        "speedup": 0.88,
+        "event_recall": 1.0,
+        "event_cos": 0.9943
+      }
+    },
+    "dialogue_60s": {
+      "dense": {
+        "kept_tokens": 750,
+        "keep_ratio": 1.0,
+        "gpu_ms": 12.0,
+        "mask_ms": 0.01,
+        "speedup": 1.0,
+        "event_recall": 1.0,
+        "event_cos": 1.0
+      },
+      "sparse_c03_default": {
+        "kept_tokens": 376,
+        "keep_ratio": 0.5013,
+        "gpu_ms": 9.65,
+        "mask_ms": 2.93,
+        "speedup": 0.95,
+        "event_recall": 1.0,
+        "event_cos": 0.997
+      },
+      "sparse_c03_tight": {
+        "kept_tokens": 328,
+        "keep_ratio": 0.4373,
+        "gpu_ms": 9.07,
+        "mask_ms": 2.28,
+        "speedup": 1.06,
+        "event_recall": 1.0,
+        "event_cos": 0.995
+      }
+    },
+    "meeting_180s": {
+      "dense": {
+        "kept_tokens": 2250,
+        "keep_ratio": 1.0,
+        "gpu_ms": 25.23,
+        "mask_ms": 0.0,
+        "speedup": 1.0,
+        "event_recall": 1.0,
+        "event_cos": 1.0
+      },
+      "sparse_c03_default": {
+        "kept_tokens": 1009,
+        "keep_ratio": 0.4484,
+        "gpu_ms": 12.25,
+        "mask_ms": 6.4,
+        "speedup": 1.35,
+        "event_recall": 1.0,
+        "event_cos": 0.9966
+      },
+      "sparse_c03_tight": {
+        "kept_tokens": 874,
+        "keep_ratio": 0.3884,
+        "gpu_ms": 11.87,
+        "mask_ms": 5.72,
+        "speedup": 1.43,
+        "event_recall": 1.0,
+        "event_cos": 0.9946
+      }
+    },
+    "monologue_120s": {
+      "dense": {
+        "kept_tokens": 1500,
+        "keep_ratio": 1.0,
+        "gpu_ms": 20.23,
+        "mask_ms": 0.0,
+        "speedup": 1.0,
+        "event_recall": 1.0,
+        "event_cos": 1.0
+      },
+      "sparse_c03_default": {
+        "kept_tokens": 1191,
+        "keep_ratio": 0.794,
+        "gpu_ms": 13.21,
+        "mask_ms": 3.86,
+        "speedup": 1.19,
+        "event_recall": 1.0,
+        "event_cos": 0.999
+      },
+      "sparse_c03_tight": {
+        "kept_tokens": 1143,
+        "keep_ratio": 0.762,
+        "gpu_ms": 12.59,
+        "mask_ms": 3.84,
+        "speedup": 1.23,
+        "event_recall": 1.0,
+        "event_cos": 0.9986
+      }
+    },
+    "long_stream_300s": {
+      "dense": {
+        "kept_tokens": 3750,
+        "keep_ratio": 1.0,
+        "gpu_ms": 48.4,
+        "mask_ms": 0.0,
+        "speedup": 1.0,
+        "event_recall": 1.0,
+        "event_cos": 1.0
+      },
+      "sparse_c03_default": {
+        "kept_tokens": 1615,
+        "keep_ratio": 0.4307,
+        "gpu_ms": 20.67,
+        "mask_ms": 10.35,
+        "speedup": 1.56,
+        "event_recall": 1.0,
+        "event_cos": 0.9962
+      },
+      "sparse_c03_tight": {
+        "kept_tokens": 1382,
+        "keep_ratio": 0.3685,
+        "gpu_ms": 19.78,
+        "mask_ms": 9.11,
+        "speedup": 1.68,
+        "event_recall": 1.0,
+        "event_cos": 0.9939
+      }
+    }
+  }
+}

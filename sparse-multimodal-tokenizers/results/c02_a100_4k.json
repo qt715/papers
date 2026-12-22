@@ -1,0 +1,57 @@
+{
+  "n_images": 16,
+  "max_side": 0,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "arms": {
+    "dense": {
+      "avg_gpu_ms": 653.8,
+      "avg_mask_ms": 0.0,
+      "avg_total_ms": 653.8,
+      "speedup_vs_dense": 1.0,
+      "mean_keep_ratio": 1.0,
+      "target_hit_rate": 1.0,
+      "mean_target_cos": 1.0,
+      "mean_all_cos": 1.0
+    },
+    "sparse_L0_c02_t006": {
+      "avg_gpu_ms": 297.69,
+      "avg_mask_ms": 19.31,
+      "avg_total_ms": 316.99,
+      "speedup_vs_dense": 2.06,
+      "mean_keep_ratio": 0.6163,
+      "target_hit_rate": 1.0,
+      "mean_target_cos": 0.9773,
+      "mean_all_cos": 0.8959
+    },
+    "sparse_L4_c02_t006": {
+      "avg_gpu_ms": 349.63,
+      "avg_mask_ms": 19.2,
+      "avg_total_ms": 368.84,
+      "speedup_vs_dense": 1.77,
+      "mean_keep_ratio": 0.6163,
+      "target_hit_rate": 1.0,
+      "mean_target_cos": 0.9783,
+      "mean_all_cos": 0.9132
+    },
+    "sparse_L0_tight": {
+      "avg_gpu_ms": 204.8,
+      "avg_mask_ms": 19.04,
+      "avg_total_ms": 223.84,
+      "speedup_vs_dense": 2.92,
+      "mean_keep_ratio": 0.4845,
+      "target_hit_rate": 1.0,
+      "mean_target_cos": 0.943,
+      "mean_all_cos": 0.8621
+    },
+    "sparse_L4_tight": {
+      "avg_gpu_ms": 270.96,
+      "avg_mask_ms": 18.98,
+      "avg_total_ms": 289.95,
+      "speedup_vs_dense": 2.25,
+      "mean_keep_ratio": 0.4845,
+      "target_hit_rate": 1.0,
+      "mean_target_cos": 0.9427,
+      "mean_all_cos": 0.8794
+    }
+  }
+}

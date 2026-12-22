@@ -1,0 +1,226 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "frame_shape": [
+    1080,
+    1920
+  ],
+  "scenarios": {
+    "scn1_tiny_needle_flash": {
+      "dense": {
+        "total_tokens": 32640,
+        "kept_tokens": 32640,
+        "keep_ratio": 1.0,
+        "gpu_ms": 1951.44,
+        "gate_ms": 0.04,
+        "needle_hit": true,
+        "needle_cos": 1.0
+      },
+      "l2_only": {
+        "total_tokens": 32640,
+        "kept_tokens": 2658,
+        "keep_ratio": 0.0814,
+        "gpu_ms": 408.02,
+        "gate_ms": 228.83,
+        "needle_hit": true,
+        "needle_cos": 0.8055
+      },
+      "dual_isolated": {
+        "total_tokens": 32640,
+        "kept_tokens": 2658,
+        "keep_ratio": 0.0814,
+        "gpu_ms": 398.97,
+        "gate_ms": 72.82,
+        "needle_hit": true,
+        "needle_cos": 0.8055
+      },
+      "dual_cached_kv": {
+        "total_tokens": 32640,
+        "kept_tokens": 2058,
+        "keep_ratio": 0.0631,
+        "gpu_ms": 239.92,
+        "gate_ms": 52.69,
+        "needle_hit": true,
+        "needle_cos": 0.9998
+      }
+    },
+    "scn2_slow_drift_fade": {
+      "dense": {
+        "total_tokens": 32640,
+        "kept_tokens": 32640,
+        "keep_ratio": 1.0,
+        "gpu_ms": 1953.18,
+        "gate_ms": 0.05,
+        "needle_hit": true,
+        "needle_cos": 1.0
+      },
+      "diff_vs_prev": {
+        "total_tokens": 32640,
+        "kept_tokens": 2640,
+        "keep_ratio": 0.0809,
+        "gpu_ms": 384.56,
+        "gate_ms": 51.71,
+        "needle_hit": false,
+        "needle_cos": 0.0,
+        "drift_first_caught_frame": -1,
+        "drift_caught": false
+      },
+      "diff_vs_zref": {
+        "total_tokens": 32640,
+        "kept_tokens": 2703,
+        "keep_ratio": 0.0828,
+        "gpu_ms": 385.51,
+        "gate_ms": 54.04,
+        "needle_hit": false,
+        "needle_cos": 0.0,
+        "drift_first_caught_frame": 3,
+        "drift_caught": true
+      }
+    },
+    "scn3_vertical_scroll": {
+      "dense": {
+        "total_tokens": 24480,
+        "kept_tokens": 24480,
+        "keep_ratio": 1.0,
+        "gpu_ms": 1459.24,
+        "gate_ms": 0.04,
+        "needle_hit": true,
+        "needle_cos": 1.0
+      },
+      "no_motion_comp": {
+        "total_tokens": 24480,
+        "kept_tokens": 22025,
+        "keep_ratio": 0.8997,
+        "gpu_ms": 1273.86,
+        "gate_ms": 46.18,
+        "needle_hit": true,
+        "needle_cos": 0.9992
+      },
+      "motion_comp_delta": {
+        "total_tokens": 24480,
+        "kept_tokens": 4708,
+        "keep_ratio": 0.1923,
+        "gpu_ms": 318.94,
+        "gate_ms": 56.74,
+        "needle_hit": true,
+        "needle_cos": 0.965
+      }
+    },
+    "scn4_query_fovea_niah": {
+      "n_images": 8,
+      "mean_dense_ms": 114.8,
+      "mean_fovea_iso_ms": 18.63,
+      "mean_fovea_kv_ms": 19.88,
+      "mean_speedup_iso": 6.08,
+      "mean_speedup_kv": 5.71,
+      "mean_token_ratio_kv": 0.0197,
+      "mean_target_cos_iso": 0.7523,
+      "mean_target_cos_kv": 0.9999,
+      "rows": [
+        {
+          "image": "00_screenshot_2024-11-07_15-47-45.png",
+          "dense_tokens": 2040,
+          "fovea_iso_tokens": 85,
+          "fovea_kv_tokens": 25,
+          "dense_ms": 121.62,
+          "fovea_iso_ms": 19.59,
+          "fovea_kv_ms": 20.07,
+          "speedup_iso": 6.21,
+          "speedup_kv": 6.06,
+          "target_cos_iso": 0.8124,
+          "target_cos_kv": 0.9999
+        },
+        {
+          "image": "01_screenshot_2024-12-05_10-36-22.png",
+          "dense_tokens": 1020,
+          "fovea_iso_tokens": 59,
+          "fovea_kv_tokens": 30,
+          "dense_ms": 49.08,
+          "fovea_iso_ms": 16.89,
+          "fovea_kv_ms": 18.36,
+          "speedup_iso": 2.91,
+          "speedup_kv": 2.67,
+          "target_cos_iso": 0.7494,
+          "target_cos_kv": 0.9999
+        },
+        {
+          "image": "02_screenshot_2024-12-02_13-32-57.png",
+          "dense_tokens": 2040,
+          "fovea_iso_tokens": 89,
+          "fovea_kv_tokens": 30,
+          "dense_ms": 121.56,
+          "fovea_iso_ms": 20.09,
+          "fovea_kv_ms": 20.34,
+          "speedup_iso": 6.05,
+          "speedup_kv": 5.97,
+          "target_cos_iso": 0.8389,
+          "target_cos_kv": 0.9999
+        },
+        {
+          "image": "03_screenshot_2024-12-07_23-21-15.png",
+          "dense_tokens": 2340,
+          "fovea_iso_tokens": 123,
+          "fovea_kv_tokens": 54,
+          "dense_ms": 149.47,
+          "fovea_iso_ms": 19.58,
+          "fovea_kv_ms": 21.23,
+          "speedup_iso": 7.63,
+          "speedup_kv": 7.04,
+          "target_cos_iso": 0.5206,
+          "target_cos_kv": 1.0
+        },
+        {
+          "image": "04_screenshot_2024-12-05_21-56-19.png",
+          "dense_tokens": 2400,
+          "fovea_iso_tokens": 123,
+          "fovea_kv_tokens": 54,
+          "dense_ms": 156.82,
+          "fovea_iso_ms": 17.42,
+          "fovea_kv_ms": 18.92,
+          "speedup_iso": 9.0,
+          "speedup_kv": 8.29,
+          "target_cos_iso": 0.931,
+          "target_cos_kv": 0.9999
+        },
+        {
+          "image": "05_screenshot_2024-12-02_13-39-42.png",
+          "dense_tokens": 2340,
+          "fovea_iso_tokens": 95,
+          "fovea_kv_tokens": 25,
+          "dense_ms": 149.33,
+          "fovea_iso_ms": 19.86,
+          "fovea_kv_ms": 21.37,
+          "speedup_iso": 7.52,
+          "speedup_kv": 6.99,
+          "target_cos_iso": 0.9142,
+          "target_cos_kv": 0.9999
+        },
+        {
+          "image": "06_screenshot_2024-11-18_12-53-46.png",
+          "dense_tokens": 2040,
+          "fovea_iso_tokens": 101,
+          "fovea_kv_tokens": 42,
+          "dense_ms": 121.38,
+          "fovea_iso_ms": 19.02,
+          "fovea_kv_ms": 20.33,
+          "speedup_iso": 6.38,
+          "speedup_kv": 5.97,
+          "target_cos_iso": 0.6754,
+          "target_cos_kv": 0.9999
+        },
+        {
+          "image": "07_screenshot_2024-11-29_17-47-10.png",
+          "dense_tokens": 1020,
+          "fovea_iso_tokens": 55,
+          "fovea_kv_tokens": 25,
+          "dense_ms": 49.13,
+          "fovea_iso_ms": 16.56,
+          "fovea_kv_ms": 18.38,
+          "speedup_iso": 2.97,
+          "speedup_kv": 2.67,
+          "target_cos_iso": 0.5764,
+          "target_cos_kv": 0.9999
+        }
+      ]
+    }
+  }
+}
