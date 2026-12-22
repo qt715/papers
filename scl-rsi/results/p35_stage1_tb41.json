@@ -1,0 +1,74 @@
+{
+  "schema": "coding_agent_throne_screen_v1",
+  "model": "Hua-35B-P35-S1-ckpt300-TB41",
+  "out_dir": "/mnt/dev4t/hua35b_v2/evals/p35_stage1_ckpt300_tb41_12_gpu1",
+  "verdict": "INCOMPLETE",
+  "reasons": [],
+  "targets": {
+    "deepswe_v1_1_pct": 80.0,
+    "terminal_bench_4_1_pct": 40.0,
+    "tokens_per_task_k": 66.2
+  },
+  "references": {
+    "muse_glimmer_1_5_30b": {
+      "deepswe_v1_1_pct": 74.1,
+      "terminal_bench_4_1_pct": 34.9,
+      "tokens_per_task_k": 66.2
+    },
+    "qwen4_35b_a3b_base_reported": {
+      "deepswe_v1_1_pct": 63.0,
+      "terminal_bench_4_1_pct": 21.2,
+      "tokens_per_task_k": 205.1
+    }
+  },
+  "deepswe_v1_1": null,
+  "deepswe_v1_1_paired_vs_p0": null,
+  "terminal_bench_4_1": {
+    "n": 10,
+    "correct": 1,
+    "acc_pct": 10.0,
+    "completed": 9,
+    "completed_correct": 1,
+    "wall_timeouts": 1,
+    "think_med": 60001.5,
+    "think_mean": 66812.8,
+    "think_per_turn_med": 809.4,
+    "think_per_turn_mean": 1069.2,
+    "out_med": 20394.0,
+    "total_tok_mean": 98957.7,
+    "turns_med": 70.0,
+    "wall_s_med": 802.5,
+    "wall_s_mean": 876.5,
+    "compactions_mean": 1.4,
+    "read_calls": 87,
+    "bash_calls": 1050,
+    "read_to_bash_ratio": 0.0829,
+    "premature_stops": 3
+  },
+  "terminal_bench_4_1_paired_vs_p3_v22": {
+    "n_shared": 10,
+    "p3_v22_thinkon_matched": {
+      "n": 10,
+      "correct": 1,
+      "acc_pct": 10.0,
+      "completed": 5,
+      "completed_correct": 1,
+      "wall_timeouts": 5,
+      "think_med": 89751.5,
+      "think_mean": 105667.4,
+      "think_per_turn_med": 2513.4,
+      "think_per_turn_mean": 2916.3,
+      "out_med": 21395.0,
+      "total_tok_mean": 127025.3,
+      "turns_med": 46.5,
+      "wall_s_med": 1498.8,
+      "wall_s_mean": 1472.3,
+      "compactions_mean": 0.0,
+      "read_calls": 0,
+      "bash_calls": 0,
+      "read_to_bash_ratio": null,
+      "premature_stops": 0
+    },
+    "cand_acc_on_shared": 10.0
+  }
+}

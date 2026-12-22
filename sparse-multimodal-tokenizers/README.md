@@ -2,7 +2,9 @@
 
 **Pre-Backbone Saliency, Spectral-Flux, and Cached-KV Delta-Fovea Gating for Vision, Audio, and Video**
 
-*Author:* **sxlvia** ([@qt715](https://github.com/qt715)) · *Version:* Technical Report v1 (December 2026)  
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25544103.svg)](https://doi.org/10.5281/zenodo.25544103)
+
+*Author:* **sxlvia** ([@qt715](https://github.com/qt715)) · *Version:* Technical Report v1 (December 2026) · *DOI:* [`10.5281/zenodo.25544103`](https://doi.org/10.5281/zenodo.25544103)  
 *Artifacts:* [**Read PDF (`paper.pdf`)**](./paper.pdf) · [Typst Source (`paper.typ`)](./paper.typ) · [Reference Code (`code/`)](./code/) · [Raw A100 Results (`results/`)](./results/)
 
 ---

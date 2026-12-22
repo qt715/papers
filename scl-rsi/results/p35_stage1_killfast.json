@@ -1,0 +1,85 @@
+{
+  "schema": "coding_agent_throne_screen_v1",
+  "model": "Hua-35B-P35-S1-ckpt300",
+  "out_dir": "/mnt/dev4t/hua35b_v2/evals/p35_stage1_ckpt300_killfast_gpu0",
+  "verdict": "PASS_BEAT_OR_MATCH_P0",
+  "reasons": [
+    "deepswe_delta=+12.50pp, think_ratio_med=0.76x"
+  ],
+  "targets": {
+    "deepswe_v1_1_pct": 80.0,
+    "terminal_bench_4_1_pct": 40.0,
+    "tokens_per_task_k": 66.2
+  },
+  "references": {
+    "muse_glimmer_1_5_30b": {
+      "deepswe_v1_1_pct": 74.1,
+      "terminal_bench_4_1_pct": 34.9,
+      "tokens_per_task_k": 66.2
+    },
+    "qwen4_35b_a3b_base_reported": {
+      "deepswe_v1_1_pct": 63.0,
+      "terminal_bench_4_1_pct": 21.2,
+      "tokens_per_task_k": 205.1
+    }
+  },
+  "deepswe_v1_1": {
+    "n": 24,
+    "correct": 11,
+    "acc_pct": 45.83,
+    "completed": 23,
+    "completed_correct": 11,
+    "wall_timeouts": 1,
+    "think_med": 20610.5,
+    "think_mean": 25763.2,
+    "think_per_turn_med": 267.5,
+    "think_per_turn_mean": 295.7,
+    "out_med": 19347.5,
+    "total_tok_mean": 48255.2,
+    "turns_med": 88.5,
+    "wall_s_med": 517.6,
+    "wall_s_mean": 682.1,
+    "compactions_mean": 0.04,
+    "read_calls": 377,
+    "bash_calls": 1561,
+    "read_to_bash_ratio": 0.2415,
+    "premature_stops": 0
+  },
+  "deepswe_v1_1_paired_vs_p0": {
+    "n_shared": 24,
+    "p0_matched": {
+      "n": 24,
+      "correct": 8,
+      "acc_pct": 33.33,
+      "completed": 21,
+      "completed_correct": 7,
+      "wall_timeouts": 3,
+      "think_med": 28035.0,
+      "think_mean": 33942.5,
+      "think_per_turn_med": 318.7,
+      "think_per_turn_mean": 379.8,
+      "out_med": 20253.0,
+      "total_tok_mean": 57511.5,
+      "turns_med": 79.5,
+      "wall_s_med": 650.9,
+      "wall_s_mean": 839.7,
+      "compactions_mean": 0.75,
+      "read_calls": 285,
+      "bash_calls": 1797,
+      "read_to_bash_ratio": 0.1586,
+      "premature_stops": 0
+    },
+    "both_pass": 6,
+    "regress_t_to_f": 2,
+    "improve_f_to_t": 5,
+    "both_fail": 11,
+    "delta_pp": 12.5,
+    "think_ratio_med": 0.76,
+    "think_ratio_mean": 0.82,
+    "think_per_turn_ratio_med": 0.89,
+    "think_per_turn_ratio_mean": 0.84,
+    "tasks_higher_think": 8
+  },
+  "terminal_bench_4_1": null,
+  "terminal_bench_4_1_paired_vs_p3_v22": null
+}
