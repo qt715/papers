@@ -5,7 +5,7 @@
   header: context {
     if counter(page).get().first() > 1 [
       #set text(size: 8pt, fill: luma(110))
-      Training-Free Sparse Multimodal Tokenizers #h(1fr) sxlvia (`qt715`)
+      Sparse Multimodal Tokenizers & SMuT-Omni v2.3 #h(1fr) sxlvia (`qt715`)
       #v(-4pt)
       #line(length: 100%, stroke: 0.4pt + luma(200))
     ]
@@ -37,14 +37,14 @@
 
 // Title Banner
 #align(center)[
-  #text(font: "DejaVu Sans", size: 15pt, weight: "bold", fill: rgb("#0F172A"))[
-    Training-Free Sparse Multimodal Tokenizers: \
-    Pre-Backbone Saliency, Spectral-Flux, and Cached-KV Delta-Fovea Gating \
-    for Vision, Audio, and Video
+  #text(font: "DejaVu Sans", size: 14.5pt, weight: "bold", fill: rgb("#0F172A"))[
+    Sparse Multimodal Tokenizers & SMuT-Omni v2.3: \
+    From Training-Free Pre-Backbone Gating to a Unified Streaming \
+    Multimodal Temporal-Spatial Encoder
   ]
   #v(0.55em)
   #text(font: "DejaVu Sans", size: 10pt, weight: "medium")[sxlvia (`github.com/qt715/papers`)] \
-  #text(size: 8.4pt, fill: luma(90))[Technical Report v1 · December 2026 · Code, Visualizations & Raw A100 Ledgers Released]
+  #text(size: 8.4pt, fill: luma(90))[Technical Report v2.3 · December 2026 · DOI: `10.5281/zenodo.25544102` (v1: `25544103`) · A100 + RTX 5090 Ledgers]
 ]
 
 #v(0.55em)
@@ -59,10 +59,11 @@
 )[
   #text(font: "DejaVu Sans", size: 9pt, weight: "bold")[Abstract.]
   #h(0.3em)
-  Dense multimodal encoders waste the majority of their compute encoding uniform UI backgrounds, acoustic silence, and static video regions before a single token reaches the language backbone. Existing token-pruning methods typically discard tokens inside late Transformer layers—after quadratic attention has already been paid—or require retraining. We present a unified family of _training-free, pre-backbone sparse multimodal tokenizers_ that gate redundant tokens _before_ encoder self-attention while preserving exact positional geometry (2D axial RoPE and exact timestamps) and representation fidelity. Across three modalities evaluated on real frozen production encoder weights—a 27-layer BF16 Vision Transformer (`Qwen4-35B-A3B` ViT) and a 32-layer `AuT` audio encoder—on an NVIDIA A100-SXM4-40GB GPU, our tokenizers achieve:
-  (1) *Foveated Sparse Vision (C02)*: *2.06×–2.92×* end-to-end 4K GUI encoding speedup (`653.8 ms → 317.0 / 223.8 ms`) with *100%* target-icon hit rate and *0.978* output cosine similarity (`98.5%` full bounding-box recall on 68 unseen 4K ScreenSpot-Pro screenshots);
+  Dense multimodal encoders waste the majority of their compute encoding uniform UI backgrounds, acoustic silence, and static video regions before a single token reaches the language backbone. Existing token-pruning methods typically discard tokens inside late Transformer layers—after quadratic attention has already been paid—or require retraining. In *Part I*, we present a unified family of _training-free, pre-backbone sparse multimodal tokenizers_ that gate redundant tokens _before_ encoder self-attention while preserving exact positional geometry (2D axial RoPE and exact timestamps) and representation fidelity on frozen BF16 production encoders (`27L` `Qwen4-35B-A3B` ViT and `32L` `AuT`) on an NVIDIA A100-SXM4-40GB:
+  (1) *Foveated Sparse Vision (C02)*: *2.06×–2.92×* end-to-end 4K GUI encoding speedup (`653.8 ms → 317.0 / 223.8 ms`) with *100%* target-icon hit rate and *0.9773* output cosine similarity (`98.5%` full bounding-box recall on 68 unseen 4K ScreenSpot-Pro screenshots);
   (2) *Event-Driven Sparse Audio (C03)*: *50%–65%* token reduction across 30s–300s scenes with *100%* active-event recall, *0.994–0.999* cosine similarity, and up to *1.68×* wall-clock speedup; and
   (3) *Codec + Fovea Delta-Video with Cached-KV Cross-Attention (C06)*: *15.8×* token compression (`6.3%` retained) and *6.67×* end-to-end 1080p video speedup at *0.9998* needle cosine, *3.88×* scroll speedup via super-patch motion compensation, anti-drift detection against emitted references, and *50.8×* token compression (`1.97%` tokens, *5.71×* mean / *8.29×* peak speedup) at *0.9999* target cosine for query-time foveal retrieval.
+  In *Part II*, we elevate these primitives into *SMuT-Omni v2.3*, a single *419.94M*-parameter unified streaming multimodal encoder (excluding the ~30.6M PatchMerger) that replaces both separate encoders (`1059.56M → 419.94M`, *2.52×* smaller) via a 21L-local / 6L-global hybrid trunk with *135.53×* visual KV compression (`7.14 MiB` at 1080p; `28.37 MiB` at 4K, at `active_frac=0`), global+local 2D axial RoPE with `shift_size=0` preserving exact *0.0* local-trunk drift on 1-tensor P-frames, and strictly causal ConvNeXt local-delta stems (`ConvNeXtAudioStem2D` with causal-time `GRN2D`, plus modular bias-free `(2+1)D` relative-delta video and overlapping image stems reserved for v3 training). Evaluated head-to-head on an NVIDIA RTX 5090, SMuT-Omni v2.3 delivers *4.23×* (1080p, `31.88 FPS`), *5.92×* (1440p, `18.58 FPS`), and *8.86×* (4K, `6.80 FPS`) P-frame speedup (5% dirty windows) over dense Qwen4 ViT, lifts post-merger UI/OCR cosine (`max_side=1024`, `val=32`) from *0.7427* (v2.1) and *0.7878* (v2.2) to *0.8269*, improves `768×1344` pre-merger visual-prototype self-retrieval on ScreenSpot-Pro from `12.50%` to *22.50%* (`4.17% → 20.83%` on 4K-source frames) and PE-Spatial 3D ridge-probe $R^2$ from `27.41%` to *59.43%* (*2.17×* retention of its auxiliary 3D teacher), runs real 1080p GUI streaming (36.23% dirty) at *20.56 FPS* (*2.61×*, `0.0` local-trunk clean-region drift), and achieves *0.74069* validation / *74.80%* LibriSpeech AuT cosine (*451.1×* full / *30.5×* 640 ms streaming RTF, `0.0` local-trunk past-window drift) while training only `7.35M` audio parameters on the `412.59M` frozen non-audio weights.
 ]
 
 #v(0.45em)
@@ -235,21 +236,157 @@ C06 stress-tests four failure modes of sparse video tokenization on 1080p deskto
   caption: [*C06 Codec + Fovea ablations.* (A) Cached-KV recovers 0.9998 needle cosine at 6.67× speedup. (B) Motion compensation prevents scroll collapse (90% → 19% tokens). (C) Cached-KV lifts query-time foveal cosine from 0.7523 to 0.9999 across all 8 real screenshots at 1.97% tokens.],
 ) <fig-c06>
 
+= SMuT-Omni v2.3: Unified Streaming Multimodal Encoder
+
+Part I demonstrated that pre-backbone sparse gating and cached-KV cross-attention eliminate redundant compute on frozen dense encoders. However, production multimodal agents still pay two architectural penalties: (a) maintaining two separate full-attention encoders—`415.89M` ViT + `643.66M` 32L AuT (`1059.56M` combined); and (b) dense all-layer KV storage (`968.2 MiB` per 1080p frame; `3844.3 MiB` at 4K). *SMuT-Omni v2.3* (`smut_arch_vit.py`) resolves both by fusing vision, audio, and streaming video into a single *419.94M*-parameter encoder (*2.52×* parameter reduction).
+
+== Hybrid Local-Global Trunk & 135.53× KV Compression
+
+SMuT-Omni retains the 27-layer depth and `d_model = 1152` (16 heads, MLP ratio `4304 / 1152`) of the teacher ViT so that all 27 layers warm-start cleanly, but splits attention into *21 local window layers* (`window_size = 8`) followed by *6 global full-attention layers* with `2×2` static spatial pooling (`static_pool_stride = 2`) and 4-bit group-64 KV quantization (`kv_quant_bits = 4`, `kv_group_size = 64`). Because cached KV state is needed only at the 6 global layers over pooled C02-kept slots ($N_"kv" = N_"dense" / 8$ at `active_frac = 0.0`, where all 50% C02-kept patches are static and `2×2` pooled), per-frame visual KV drops by *135.53×*: from `968.20 MiB` to *7.14 MiB* at 1080p (`1020` slots) and from `3844.34 MiB` to *28.37 MiB* at 4K (`4050` slots).
+
+== Global+Local 2D Axial RoPE vs. Shifted Windows
+
+Applying `shift_size = 4` (Swin-style alternating shifted windows) improves spatial continuity over unshifted windows, but breaks exact local-window isolation: modifying a single dirty window in a P-frame leaks across shifted window boundaries on alternating layers, invalidating the 1-tensor zero-drift streaming fast path. Instead, SMuT-Omni v2.3 equips *both* the 21 local window layers and the 6 global layers with *2D axial Rotary Position Embeddings (2D RoPE)* while keeping `shift_size = 0` (and `disable_shift = True` on audio spectrograms). Global layers provide full-frame receptive fields with exact 2D relative coordinates, while `shift_size = 0` guarantees exact `0.0` local-trunk drift (`local_out`, prior to the 6 bidirectional global layers) on untouched windows during P-frame updates.
+
+== ConvNeXt Local-Delta Stems (v2.3)
+
+Pure linear patch projection lacks local spectral-temporal and sub-patch inductive bias. SMuT-Omni v2.3 introduces three lightweight ConvNeXt-V2-style front-end stems (`smut_arch_vit.py`), verified by 10 deterministic CPU unit tests (`test_smut_arch.py`):
+1. *`ConvNeXtAudioStem2D` (`5.87M` params, active in v2.3 checkpoint):* Maps `(F=128, T)` mel-spectrograms to `16×8` patches (`d=256`, 2 depthwise-separable blocks with `(5, 7)` kernels) using _strictly left-only causal padding_ along time and *causal-time Global Response Normalization (`GRN2D`)*—normalizing channel $L_2$ energy across frequency at each time step independently rather than across future frames. Unit tests verify exact `0.0` future leakage and `<= 1e-5` parity between full-clip encoding and chunked ring-buffer streaming.
+2. *`ConvNeXtVideoDeltaBlock` (`1.02M` params, modular v3 stem):* A bias-free `(2+1)D` causal relative-delta temporal mixer (`kernel = 3`, `d = 256`, LayerScale init `1e-3`) operating on relative differences $(x_(t - tau) - x_t)$ through bias-free projections and `GELU(0) = 0`, guaranteeing exact `0.0` drift on temporally static patches both at initialization and after training while capturing motion deltas on changing tiles.
+3. *`ConvNeXtImagePatchStem2D` (`2.51M` params, modular v3 stem):* Optional overlapping depthwise stem (`d = 128`, 2 blocks) for sub-patch edge and glyph preservation.
+
+*Parameter Accounting.* The benchmarked v2.3 checkpoint (`419.94M` params, excluding the ~30.6M PatchMerger) enables `ConvNeXtAudioStem2D` while keeping the frozen Qwen4 vision patch embedder: `412.59M` frozen non-audio params (`411.41M` 27L trunk + `1.18M` PE-Spatial projection + `0.001M` vision modality embed) plus `7.35M` trainable audio params (`5.87M` `ConvNeXtAudioStem2D` + `1.48M` `audio_out_proj` + `0.001M` audio modality embed). Enabling both optional v3 stems (`+1.02M` video delta, `+2.51M` image stem) brings the full architecture to `423.47M`.
+
+== Query-Conditioned Auto-Fovea & Guarded Streaming KV
+
+An architectural query-conditioned auto-fovea module (`foveal_head.py`, verified by its standalone CPU self-test and reserved for v3 end-to-end VLM training) scores coarse global tokens against a text query to select high-resolution crops without a second pass. For long-horizon streaming, we evaluate staleness-guarded KV refresh (`code/smut_v2/staleness_guard.py`) in a controlled synthetic `2L, d=32, 12×20` 100-frame simulation: periodic guarded refresh cuts 100-frame $L_2$ KV drift from `5.2079` (naive KV) down to *0.2435* (*21.4×* lower).
+
+= SMuT-Omni v2.3 Ablations & RTX 5090 Benchmarks
+
+All Part II training and head-to-head benchmarks were executed on an *NVIDIA GeForce RTX 5090* against the same frozen production `Qwen4-35B-A3B` ViT (`415.89M`) and 32-layer `AuT` (`643.66M`) teachers. Both teacher and student ran in the same benchmark process on the same GPU for apples-to-apples latency ratios.
+
+== Post-Merger UI/OCR & Causal Audio Stem Ablations
+
+Table 4 summarizes two controlled ablations (`results/smut_v23_ablations.json`):
+- *Post-Merger UI/OCR Distillation (1600 steps, `max_side=1024`, `max_pixels=786432`):* Distilling directly through the `2×2` PatchMerger (`2048-d` output) on a clean corpus (`train=3200`, `val=32`; 75% OSWorld UI, 25% 2D/3D) shows a monotonic progression: adding local 2D RoPE + `shift=4` (v2.2) lifts `val_cos` from *0.7427* to *0.7878* (`val_mse` `0.00103 → 0.00085`), while extending 2D axial RoPE to *both global and local layers* with `shift_size=0` (v2.3) reaches *0.8269* `val_cos` (`+0.0842` over v2.1, `val_mse = 0.00072`, `pre_cos = 0.9872` on OSWorld val) _and_ restores the exact `0.0` local-trunk drift 1-tensor P-frame fast path.
+- *Frozen-Trunk Causal Audio Distillation (1200 steps, 138.1 s):* Starting from the `0.8269` v2.3 vision checkpoint, we freeze all `412.59M` non-audio parameters and preserve all `merger.*` tensors bit-for-bit, training only the `7.35M` audio parameters (`ConvNeXtAudioStem2D` + `audio_mod_embed` + `audio_out_proj`). Validation AuT cosine reaches *0.74069* (`74.80%` on 52 LibriSpeech clips), matching or edging out 1000-step full-trunk joint v2.1 linear audio (`0.73772` val / `74.82%` LibriSpeech) without perturbing a single vision weight.
+
+#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    align: (left, right, right, right, right),
+    stroke: 0.4pt + luma(190),
+    inset: 3.6pt,
+    fill: (x, y) => if y == 0 { rgb("#F1F5F9") } else { none },
+    [*Ablation Variant*], [*Steps*], [*Val Cos*], [*Val MSE / Drift*], [*1-Tensor Local P-Frame*],
+    [v2.1 UI/OCR (No RoPE, `shift=0`)], [1600], [0.7427], [0.00103], [0.0 local drift],
+    [v2.2 UI/OCR (Local RoPE, `shift=4`)], [1600], [0.7878], [0.00085], [Broken (leak)],
+    [*v2.3 UI/OCR (Glob+Loc RoPE, `s=0`)*], [*1600*], [*0.8269*], [*0.00072*], [*0.0 local drift*],
+    [v2.1 Audio (Linear, joint trunk)], [1000], [0.7377], [local drift 0.0], [Vision modified],
+    [*v2.3 Audio (ConvNeXt, frozen trunk)*], [*1200*], [*0.7407*], [*local drift 0.0*], [*Vision bit-exact*],
+  ),
+  caption: [*SMuT-Omni v2.3 architecture ablations (RTX 5090).* UI/OCR runs use `max_side=1024`, `val=32`; global+local 2D RoPE with `shift=0` beats `shift=4` by `+0.0391` cosine while preserving exact 1-tensor local-trunk streaming. `ConvNeXtAudioStem2D` matches full-trunk linear audio with only `7.35M` trainable params.],
+) <tbl-v23-abl>
+
+== Head-to-Head RTX 5090 Evaluation
+
+Table 5 and Figure 5 report the complete head-to-head RTX 5090 benchmark (`results/smut_v23_rtx5090_bench.json`):
+- *Resolution Scaling & KV Cache (5% synthetic dirty windows):* SMuT-Omni v2.3 achieves *4.23×* P-frame speedup at 1080p (`132.51 → 31.36 ms`, `31.88 FPS`), *5.92×* at 1440p (`318.53 → 53.81 ms`, `18.58 FPS`), and *8.86×* at 4K (`1302.67 → 147.08 ms`, `6.80 FPS`), with *135.53×* smaller visual KV (`7.14 / 12.61 / 28.37 MiB` at `active_frac=0`).
+- *Pre-Merger Visual-Prototype Self-Retrieval (ScreenSpot-Pro, $n=40$, 24 4K-source):* All frames are resized to `768×1344` (`48×84` patches) and evaluated without the PatchMerger (`1152-d` pre-merger tokens) by matching a ground-truth bbox's pooled visual prototype against the same image perturbed with `+3%` Gaussian noise (a visual-feature robustness proxy, not text-to-GUI VLM grounding). SMuT-Omni v2.3 lifts hit rate from `12.50%` to *22.50%* overall (*1.8×*) and from `4.17%` to *20.83%* on the 4K-source subset (*5.0×*).
+- *PE-Spatial 3D Ridge Probe ($n=32$ fit / $n=32$ test at `384×384`):* Fitting a linear ridge regressor (`lam=1.0`) to predict frozen `PE-Spatial-L14-448` features yields *88.33%* cosine / *59.43%* $R^2$ vs. `78.32%` / `27.41%` for Qwen4 base ViT (*2.17×* $R^2$). Because `PE-Spatial-L14-448` was an auxiliary teacher (`pe_weight=0.75`) during SMuT distillation (and not for Qwen4), this measures multi-teacher 3D feature retention rather than unsupervised superiority.
+- *Real Multi-Frame GUI Streaming (42 transitions, 36.23% mean dirty windows):* *20.56 FPS* (`48.64 ms`) vs. `7.87 FPS` (`127.01 ms`, *2.61×* speedup) with exact *0.0* local-trunk clean-region drift (`local_out`).
+- *LibriSpeech Audio (52 clips):* *74.80%* AuT cosine at *451.1×* real-time full-clip (`22.17 ms` / 10 s) and *30.5×* real-time 640 ms chunked streaming (`20.95 ms`) with exact *0.0* local-trunk past-window drift (`local_out`). Note that `encode_audio_pframe` currently re-runs `audio_stem` over the rolling 10 s buffer rather than incremental `forward_stream`, explaining the small gap between 10 s and 640 ms latency.
+
+#figure(
+  table(
+    columns: (auto, auto, auto, auto),
+    align: (left, right, right, right),
+    stroke: 0.4pt + luma(190),
+    inset: 3.5pt,
+    fill: (x, y) => if y == 0 { rgb("#F1F5F9") } else { none },
+    [*RTX 5090 Metric*], [*Qwen4 ViT + AuT*], [*SMuT-Omni v2.3*], [*Gain / Delta*],
+    [Encoder Params], [1059.56M], [*419.94M*], [*2.52× smaller*],
+    [1080p P-Frame (5% dirty)], [132.51 ms (7.55 FPS)], [*31.36 ms (31.88 FPS)*], [*4.23× faster*],
+    [1440p P-Frame (5% dirty)], [318.53 ms (3.14 FPS)], [*53.81 ms (18.58 FPS)*], [*5.92× faster*],
+    [4K P-Frame (5% dirty)], [1302.67 ms (0.77 FPS)], [*147.08 ms (6.80 FPS)*], [*8.86× faster*],
+    [KV Cache (1080p / 4K)], [968.2 / 3844.3 MiB], [*7.14 / 28.37 MiB*], [*135.53× smaller*],
+    [Proto Retr. All / 4K-src], [12.50% / 4.17%], [*22.50% / 20.83%*], [*1.8× / 5.0×*],
+    [PE-Spatial 3D Cos / $R^2$\*], [78.32% / 27.41%], [*88.33% / 59.43%*], [*2.17× $R^2$*],
+    [GUI Stream (42 trans.)], [127.01 ms (7.87 FPS)], [*48.64 ms (20.56 FPS)*], [*2.61×, 0.0 local drift*],
+    [LibriSpeech (52 clips)], [8.47 ms (1180.5× RTF)], [*74.80% cos, 451.1× RTF*], [30.5× stream, 0.0 local],
+  ),
+  caption: [*SMuT-Omni v2.3 vs. separate Qwen4 ViT + 32L AuT on NVIDIA RTX 5090.* All latencies measured head-to-head on the same GPU (`results/smut_v23_rtx5090_bench.json`). Proto Retr. = `768×1344` pre-merger visual-prototype self-retrieval; \*PE-Spatial-L14 was an auxiliary distillation teacher for SMuT.],
+) <tbl-v23-bench>
+
+#figure(
+  placement: top,
+  scope: "parent",
+  image("figures/fig5_smut_v23_omni.svg", width: 99%),
+  caption: [*SMuT-Omni v2.3 RTX 5090 benchmarks & ablations.* (A) 4.23×–8.86× P-frame speedup (5% dirty windows) across 1080p–4K with 135.53× KV compression. (B) Global+local 2D RoPE (`shift=0`) reaches 0.8269 post-merger UI/OCR cosine (`max_side=1024`, `val=32`) while preserving exact 0.0 local-trunk drift. (C) `768×1344` pre-merger visual-prototype self-retrieval, PE-Spatial 3D ridge-probe retention (\*auxiliary teacher), and frozen-trunk ConvNeXt LibriSpeech AuT cosine (74.80%, teacher ref = 100%) in a single 419.94M encoder.],
+) <fig-v23>
+
+== Multi-Session Concurrent Throughput (`N = 1..128` CUA Agents)
+
+Because `shift_size = 0` isolates every `8×8` window across all 21 local layers, a serving scheduler can pack dirty windows from $N$ concurrent CUA sessions into a single flat GEMM batch $[sum_i N^"dirty"_i, 64, 1152]$. Table 6 reports live RTX 5090 throughput (`results/smut_v23_throughput_n1_to_128_rtx5090.json`, `eval_3way_vlm_and_throughput.py`). Dense Qwen4 ViT saturates at batch 1 (`9.07 → 9.58 FPS` at 1080p; `0.89 → 0.90 FPS` at 4K) and would require `121.03 GiB` (1080p) or `480.54 GiB` (4K) to cache KV across 128 sessions. SMuT-Omni v2.3 sustains *307.4–454.3 FPS* (1080p, 5% dirty) and *46.6 FPS* (36% dirty) across 128 sessions in *3.13 GiB* total state (`0.89 GiB` 6L INT4 KV + `2.24 GiB` BF16 `local_out`), and *86.1–111.2 FPS* at 4K (5% dirty; `12.8 FPS` at 36% dirty) in *12.45 GiB* total state (`3.55 GiB` KV + `8.90 GiB` `local_out`). Note that this measures the 21L packed local trunk; scaling the 6 global cross-attention layers to 128+ 4K sessions additionally requires dirty-query-only global updates.
+
+#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    align: (left, right, right, right, right),
+    stroke: 0.4pt + luma(190),
+    inset: 3.4pt,
+    fill: (x, y) => if y == 0 { rgb("#F1F5F9") } else { none },
+    [*Encoder / Concurrency*], [*1080p FPS*], [*4K FPS*], [*1080p State*], [*4K State*],
+    [Qwen4 ViT (dense, B=1–4)], [9.07–9.58], [0.89–0.90], [121.0 GiB (128×)], [480.5 GiB (128×)],
+    [SMuT v2.3 21L (`N=8`, 5% dirty)], [*454.3*], [*111.2*], [0.20 GiB], [0.78 GiB],
+    [SMuT v2.3 21L (`N=128`, 5% dirty)], [*307.4*], [*86.1*], [*3.13 GiB*], [*12.45 GiB*],
+    [SMuT v2.3 21L (`N=128`, 36% dirty)], [*46.6*], [*12.8*], [*3.13 GiB*], [*12.45 GiB*],
+  ),
+  caption: [*Measured RTX 5090 multi-session concurrent throughput (`N=1..128`).* Packed dirty-window batching sustains 32×–96× higher 21L local-trunk FPS at 5% dirty (4.9×–14.2× at 36% dirty) while fitting 128 sessions' KV + `local_out` state inside 3.13–12.45 GiB.],
+) <tbl-v23-throughput>
+
+== End-to-End 3-Way VLM Evaluation (Zero-Shot Drop-In Diagnosis)
+
+To test whether the 1600-step distilled SMuT-Omni v2.3 checkpoint (`val_cos = 0.8269`) can drop into a *frozen* 35B LLM without end-to-end VLM co-training, we added native 2D axial RoPE to `zinfer`'s `encode_patches_smut_omni` (verified at `cos = 0.9827`, `mse = 0.000037` vs. PyTorch) and ran a 3-way apples-to-apples benchmark on GPU 1 across 75 held-out multimodal tasks (`25` WebClick GUI, `25` ChartQA, `25` MathVista; official Qwen Thinking-ON `temp = 1.0`, `top_p = 0.95`, `top_k = 20`; `results/smut_v23_3way_vlm_eval.json`).
+
+#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto, auto),
+    align: (left, right, right, right, right, right),
+    stroke: 0.4pt + luma(190),
+    inset: 3.3pt,
+    fill: (x, y) => if y == 0 { rgb("#F1F5F9") } else { none },
+    [*VLM Arm (RTX 5090, $n=75$)*], [*WebClick*], [*ChartQA*], [*MathVista*], [*Overall*], [*Wall*],
+    [*Qwen4-35B + Native ViT* (`zinfer`)], [*100.0%*], [*84.0%*], [*84.0%*], [*89.33%*], [*88.3 s*],
+    [Qwen3-Omni-30B-Think (`llama.cpp`)], [24.0%], [76.0%], [76.0%], [58.67%], [146.1 s],
+    [Qwen4-35B + SMuT v2.3 (0-shot swap)], [4.0%], [8.0%], [48.0%], [20.00%], [384.1 s],
+  ),
+  caption: [*End-to-end 3-way VLM benchmark (`n=25` per suite, `temp=1.0`).* Zero-shot swapping a `0.8269`-cosine distilled encoder into a frozen 35B LLM preserves coarse visual math (`48.0%` MathVista) but blurs fine OCR/GUI glyphs, revealing the fidelity threshold for frozen-LLM drop-in.],
+) <tbl-v23-3way>
+
+*Key Diagnostic Finding:* Inspection of Arm 2 traces shows the frozen 35B LLM accurately perceives global layout, chart structure, colors, and UI dialogs (`48.0%` MathVista), but fine character glyphs are garbled (`"Lithuania"` read as `"Tird uamnig"`, `"Clear"` as `"Seer"`), causing ChartQA (`8.0%`) and pixel-exact WebClick (`4.0%`) to collapse and inflating median reasoning length (`2943` vs. `193` tokens on ChartQA). This establishes a concrete empirical threshold: `0.8269` post-merger cosine is insufficient for zero-shot frozen-LLM OCR/GUI drop-in—reaching native ViT accuracy (`89.33%`) requires either (a) `>= 0.96` post-merger cosine via longer high-resolution OCR/chart distillation with `ConvNeXtImagePatchStem2D`, or (b) lightweight end-to-end VLM SFT / projector co-adaptation with SMuT-Omni v2.3 in-loop.
+
 = Discussion, Limitations, and Scope
 
-*Why Cached-KV Matters So Much.* A striking empirical finding of this work is that _isolated_ pre-backbone pruning fails silently at extreme sparsity (`<10%` tokens): even when the exact target patch is retained with exact 2D RoPE coordinates, stripping away surrounding tokens shifts LayerNorm statistics and self-attention value aggregation, dropping target cosine to `0.52–0.81`. Attending $Q_Delta$ against a cached I-frame $(K_"ref", V_"ref")$ completely eliminates this shift (`0.9998–0.9999` cosine) at virtually identical latency (`19.9 ms` vs `18.6 ms`), because QKV/MLP compute still scales strictly with $N_Delta$.
+*Why Cached-KV Matters So Much.* A striking empirical finding of Part I is that _isolated_ pre-backbone pruning fails silently at extreme sparsity (`<10%` tokens): even when the exact target patch is retained with exact 2D RoPE coordinates, stripping away surrounding tokens shifts LayerNorm statistics and self-attention value aggregation, dropping target cosine to `0.52–0.81`. Attending $Q_Delta$ against a cached I-frame $(K_"ref", V_"ref")$ completely eliminates this shift (`0.9998–0.9999` cosine) at virtually identical latency (`19.9 ms` vs `18.6 ms`), because QKV/MLP compute still scales strictly with $N_Delta$.
 
-*Limitations (v1 Scope).* This v1 report establishes pre-backbone speedup, target/event recall, and 2048-d encoder representation preservation on frozen production weights. Two natural next steps for v2 are: (1) end-to-end downstream VLM/Omni accuracy evaluation (e.g., ScreenSpot-Pro click accuracy, ChartQA, MMAU, and multi-frame video QA) with sparse gates enabled in-loop; and (2) fusing the CPU `uint8`/mel gates into native GPU/Triton kernels to remove the 2–19 ms gating floor on short audio clips and 1080p frames.
+*Post-Merger UI/OCR Tradeoff.* Optimizing v2.3 directly on post-merger `2048-d` UI/OCR features (`pre_cos = 0.9872` on OSWorld val) rather than raw pre-merger tokens trades ScreenSpot-Pro 1080p pre-merger teacher cosine (`0.8937` in v2.1 vs. `0.8059` in v2.3, recorded in `results/smut_v23_ablations.json`) for a *2.25×* jump in pre-merger visual-prototype self-retrieval (`10.0% → 22.5%` overall, `8.33% → 20.83%` on 4K-source frames). Full text-conditioned VLM grounding with the trained PatchMerger in-loop remains to be evaluated in v3.
+
+*Audio Speed vs. Unification Tradeoff.* Because SMuT-Omni routes `16×8` mel patches through the shared 27-layer `d=1152` trunk and `encode_audio_pframe` currently re-runs `audio_stem` over the rolling 10 s buffer rather than incremental `forward_stream`, its 10 s audio latency (`22.17 ms`, `451.1×` RTF) is slower than the standalone 32L AuT (`8.47 ms`, `1180.5×` RTF), and 640 ms chunked streaming runs at `30.5×` real-time (`20.95 ms`). Even so, `>30×` real-time leaves ample headroom for live voice agents while eliminating the entire `643.66M`-parameter dedicated audio encoder, and wiring incremental `forward_stream` into `encode_audio_pframe` will cut chunked latency further.
+
+*Hardware Scope & Remaining v3 Work.* Part I (C02/C03/C06) was measured on an A100-SXM4-40GB; Part II (SMuT-Omni v2.3) was measured head-to-head against the same frozen teachers on an RTX 5090 (each comparison is strictly same-GPU). Remaining next steps for v3 are: (1) full end-to-end VLM/Omni LLM-in-the-loop benchmarks (ScreenSpot-Pro text-to-GUI grounding, ChartQA, DocVQA, MMAU, ASR WER, and long-horizon video QA) with SMuT-Omni v2.3 + PatchMerger wired into the language backbone; (2) wiring incremental `ConvNeXtAudioStem2D.forward_stream` into `encode_audio_pframe` and fusing the CPU `uint8`/mel gates and 4-bit KV scatter-update into native CUDA/Triton kernels; and (3) training the modular `ConvNeXtVideoDeltaBlock` (`+1.02M`), `ConvNeXtImagePatchStem2D` (`+2.51M`), and `QueryConditionedFoveaHead` on multi-frame temporal and high-res UI datasets.
 
 = Reproducibility
 
-All standalone gate modules (`sparse_vision_gate.py`, `sparse_audio_gate.py`, `delta_video_gate.py`), real-weight A100 benchmark harnesses, figure generation scripts (`generate_figures.py`), and raw JSON ledgers are released under MIT license at `https://github.com/qt715/papers/tree/main/sparse-multimodal-tokenizers`.
+All Part I gate modules (`sparse_vision_gate.py`, `sparse_audio_gate.py`, `delta_video_gate.py`), Part II unified encoder & distillation code (`code/smut_arch/`: `__init__.py`, `smut_arch_vit.py`, `foveal_head.py`, `distill_smut_arch.py`, `distill_smut_omni.py`, `distill_smut_v21_post_merger_ui_ocr.py`, `align_smut_patch_merger.py`, `bench_smut_omni_vs_qwen4.py`, `test_smut_arch.py` — 10/10 CPU tests passing with zero hardcoded local paths; plus `code/smut_v2/`: `__init__.py`, `compressed_kv_cache.py`, `staleness_guard.py`, `bench_smut_v2_harnesses.py`), figure generation (`generate_figures.py`), and verified A100 + RTX 5090 JSON ledgers are released under MIT license at `https://github.com/qt715/papers/tree/main/sparse-multimodal-tokenizers`.
 
 #v(0.4em)
 = References
 #set text(size: 8.1pt)
 - Bolya et al. (2023). _Token Merging: Your ViT But Faster_. ICLR 2023.
 - Chen et al. (2024). _An Image is Worth 1/2 Tokens After Layer 2: Plug-and-Play Inference Acceleration for Large Vision-Language Models (FastV)_. ECCV 2024.
+- Liu et al. (2021). _Swin Transformer: Hierarchical Vision Transformer using Shifted Windows_. ICCV 2021.
+- Woo et al. (2023). _ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders (Global Response Normalization)_. CVPR 2023.
 - Su et al. (2024). _RoFormer: Enhanced Transformer with Rotary Position Embedding_. Neurocomputing.
 - Li et al. (2025). _ScreenSpot-Pro: GUI Grounding for Professional High-Resolution Computer Use_.
 

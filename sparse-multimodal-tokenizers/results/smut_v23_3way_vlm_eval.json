@@ -1,0 +1,170 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "protocol": "held_out_mm_frontier_v1_n25_per_suite_thinking_on_temp1.0_top_p0.95_top_k20",
+  "zinfer_vs_pytorch_smut_v23_parity": {
+    "grid": [
+      32,
+      32
+    ],
+    "cos": 0.982739,
+    "mse": 3.7e-05
+  },
+  "arms": {
+    "qwen4_native_vit": {
+      "arm": "qwen4_native_vit",
+      "model": "qwen4",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "limit": 25,
+      "concurrency": 4,
+      "suites": {
+        "webclick": {
+          "correct": 25,
+          "total": 25,
+          "acc_pct": 100.0,
+          "errors": 0,
+          "trunc_pct": 0.0,
+          "p50_wall_s": 2.558,
+          "mean_wall_s": 3.246,
+          "p50_comp_tok": 169.0,
+          "agg_tok_per_s": 275.8,
+          "req_per_s": 1.107,
+          "elapsed_s": 22.6
+        },
+        "chartqa": {
+          "correct": 21,
+          "total": 25,
+          "acc_pct": 84.0,
+          "errors": 0,
+          "trunc_pct": 0.0,
+          "p50_wall_s": 1.442,
+          "mean_wall_s": 2.279,
+          "p50_comp_tok": 193.0,
+          "agg_tok_per_s": 507.5,
+          "req_per_s": 1.673,
+          "elapsed_s": 14.9
+        },
+        "mathvista": {
+          "correct": 21,
+          "total": 25,
+          "acc_pct": 84.0,
+          "errors": 0,
+          "trunc_pct": 12.0,
+          "p50_wall_s": 4.684,
+          "mean_wall_s": 7.056,
+          "p50_comp_tok": 577.0,
+          "agg_tok_per_s": 470.2,
+          "req_per_s": 0.493,
+          "elapsed_s": 50.7
+        }
+      },
+      "overall_acc_pct": 89.33,
+      "total_elapsed_s": 88.3
+    },
+    "qwen4_smut_v23_zeroshot": {
+      "arm": "qwen4_smut_v23",
+      "model": "qwen4",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "limit": 25,
+      "concurrency": 4,
+      "suites": {
+        "webclick": {
+          "correct": 1,
+          "total": 25,
+          "acc_pct": 4.0,
+          "errors": 0,
+          "trunc_pct": 8.0,
+          "p50_wall_s": 5.874,
+          "mean_wall_s": 8.994,
+          "p50_comp_tok": 477.0,
+          "agg_tok_per_s": 314.7,
+          "req_per_s": 0.436,
+          "elapsed_s": 57.3
+        },
+        "chartqa": {
+          "correct": 2,
+          "total": 25,
+          "acc_pct": 8.0,
+          "errors": 0,
+          "trunc_pct": 48.0,
+          "p50_wall_s": 32.862,
+          "mean_wall_s": 30.39,
+          "p50_comp_tok": 2943.0,
+          "agg_tok_per_s": 301.4,
+          "req_per_s": 0.127,
+          "elapsed_s": 197.2
+        },
+        "mathvista": {
+          "correct": 12,
+          "total": 25,
+          "acc_pct": 48.0,
+          "errors": 0,
+          "trunc_pct": 16.0,
+          "p50_wall_s": 14.602,
+          "mean_wall_s": 19.976,
+          "p50_comp_tok": 981.0,
+          "agg_tok_per_s": 270.7,
+          "req_per_s": 0.193,
+          "elapsed_s": 129.5
+        }
+      },
+      "overall_acc_pct": 20.0,
+      "total_elapsed_s": 384.1
+    },
+    "qwen3_omni_30b_thinking": {
+      "arm": "qwen3_omni_30b_thinking",
+      "model": "qwen3-omni",
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "limit": 25,
+      "concurrency": 4,
+      "suites": {
+        "webclick": {
+          "correct": 6,
+          "total": 25,
+          "acc_pct": 24.0,
+          "errors": 0,
+          "trunc_pct": 0.0,
+          "p50_wall_s": 3.441,
+          "mean_wall_s": 4.611,
+          "p50_comp_tok": 210.0,
+          "agg_tok_per_s": 285.5,
+          "req_per_s": 0.825,
+          "elapsed_s": 30.3
+        },
+        "chartqa": {
+          "correct": 19,
+          "total": 25,
+          "acc_pct": 76.0,
+          "errors": 0,
+          "trunc_pct": 0.0,
+          "p50_wall_s": 1.655,
+          "mean_wall_s": 4.347,
+          "p50_comp_tok": 136.0,
+          "agg_tok_per_s": 285.6,
+          "req_per_s": 0.806,
+          "elapsed_s": 31.0
+        },
+        "mathvista": {
+          "correct": 19,
+          "total": 25,
+          "acc_pct": 76.0,
+          "errors": 0,
+          "trunc_pct": 8.0,
+          "p50_wall_s": 12.65,
+          "mean_wall_s": 12.963,
+          "p50_comp_tok": 1233.0,
+          "agg_tok_per_s": 363.4,
+          "req_per_s": 0.295,
+          "elapsed_s": 84.7
+        }
+      },
+      "overall_acc_pct": 58.67,
+      "total_elapsed_s": 146.1
+    }
+  }
+}

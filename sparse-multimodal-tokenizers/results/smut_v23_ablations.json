@@ -1,0 +1,93 @@
+{
+  "post_merger_ui_ocr_1600step": {
+    "corpus": "train=3200, val=32 (75% OSWorld UI, 25% 2D/3D)",
+    "max_side": 1024,
+    "max_pixels": 786432,
+    "runs": [
+      {
+        "variant": "v2.1",
+        "label": "v2.1 (No RoPE, shift=0)",
+        "use_2d_rope": false,
+        "global_2d_rope": false,
+        "shift_size": 0,
+        "steps": 1600,
+        "val_cos": 0.7427,
+        "val_mse": 0.00103,
+        "pre_cos": 0.9806,
+        "one_tensor_local_pframe_drift": 0.0,
+        "elapsed_s": 574.5
+      },
+      {
+        "variant": "v2.2",
+        "label": "v2.2 (Local 2D RoPE, shift=4)",
+        "use_2d_rope": true,
+        "global_2d_rope": false,
+        "shift_size": 4,
+        "steps": 1600,
+        "val_cos": 0.7878,
+        "val_mse": 0.00085,
+        "pre_cos": 0.9850,
+        "one_tensor_local_pframe_drift": null,
+        "elapsed_s": 591.3
+      },
+      {
+        "variant": "v2.3",
+        "label": "v2.3 (Global+Local 2D RoPE, shift=0)",
+        "use_2d_rope": true,
+        "global_2d_rope": true,
+        "shift_size": 0,
+        "steps": 1600,
+        "val_cos": 0.8269,
+        "val_mse": 0.00072,
+        "pre_cos": 0.9872,
+        "one_tensor_local_pframe_drift": 0.0,
+        "elapsed_s": 958.3
+      }
+    ]
+  },
+  "v21_pre_merger_baseline_rtx5090": {
+    "screenspot_1080p_pre_merger_teacher_cos": 0.8937,
+    "screenspot_pre_merger_prototype_all_pct": 10.0,
+    "screenspot_pre_merger_prototype_4k_source_pct": 8.33
+  },
+  "audio_stem_distillation": {
+    "v21_linear_joint": {
+      "audio_stem_type": "linear",
+      "trunk_frozen": false,
+      "steps": 1000,
+      "params_total_m": 414.82,
+      "val_step0_aut_cos": 0.38878,
+      "val_final_aut_cos": 0.73772,
+      "librispeech_52_aut_cos_pct": 74.82,
+      "aud_local_trunk_pframe_drift": 0.0,
+      "elapsed_s": 195.3
+    },
+    "v23_convnext_frozen_trunk": {
+      "audio_stem_type": "convnext",
+      "audio_stem_params_m": 5.87,
+      "trainable_audio_params_m": 7.35,
+      "frozen_non_audio_params_m": 412.59,
+      "trunk_frozen": true,
+      "steps": 1200,
+      "params_total_m": 419.94,
+      "val_step0_aut_cos": 0.44937,
+      "val_final_aut_cos": 0.74069,
+      "librispeech_52_aut_cos_pct": 74.8,
+      "aud_local_trunk_pframe_drift": 0.0,
+      "causal_future_leakage_max": 0.0,
+      "ring_buffer_parity_tol": 1e-5,
+      "elapsed_s": 138.1
+    }
+  },
+  "v23_modular_stem_params_m": {
+    "ConvNeXtAudioStem2D_enabled": 5.87,
+    "ConvNeXtVideoDeltaBlock_v3_optional": 1.02,
+    "ConvNeXtImagePatchStem2D_v3_optional": 2.51,
+    "full_v23_all_stems_total_m": 423.47
+  },
+  "unit_tests": {
+    "suite": "code/smut_arch/test_smut_arch.py",
+    "passed": 10,
+    "total": 10
+  }
+}

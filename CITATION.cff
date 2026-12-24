@@ -1,21 +1,23 @@
 cff-version: 1.2.0
-title: "sxlvia Technical Reports & Papers (Sparse Multimodal Tokenizers, SCL-RSI)"
-message: "If you use these tokenizers, benchmarks, or technical reports, please cite them as below."
+title: "sxlvia Technical Reports & Papers: Sparse Multimodal Tokenizers & SMuT-Omni v2.3, SCL-RSI"
+message: "If you use these tokenizers, architectures, benchmarks, or technical reports, please cite them as below."
 type: software
 authors:
   - alias: "sxlvia"
     name: "sxlvia"
 repository-code: "https://github.com/qt715/papers"
-url: "https://github.com/qt715/papers/tree/main/sparse-multimodal-tokenizers"
+url: "https://github.com/qt715/papers"
 doi: "10.5281/zenodo.25544102"
 license: MIT
-date-released: "2026-12-22"
-preferred-citation:
-  type: article
-  authors:
-    - alias: "sxlvia"
-      name: "sxlvia"
-  title: "Training-Free Sparse Multimodal Tokenizers: Pre-Backbone Saliency, Spectral-Flux, and Cached-KV Delta-Fovea Gating for Vision, Audio, and Video"
-  year: 2026
-  doi: "10.5281/zenodo.25544103"
-  url: "https://doi.org/10.5281/zenodo.25544103"
+date-released: "2026-12-23"
+keywords:
+  - sparse multimodal tokenizers
+  - SMuT-Omni
+  - vision transformer
+  - streaming audio
+  - ConvNeXt
+  - 2D axial RoPE
+  - KV cache compression
+  - SCL-RSI
+  - world models
+  - coding agents

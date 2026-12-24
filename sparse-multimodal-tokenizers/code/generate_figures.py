@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate publication-grade figures for 'Training-Free Sparse Multimodal Tokenizers'
-directly from the verified A100-SXM4-40GB JSON result ledgers.
+"""Generate publication-grade figures for 'Sparse Multimodal Tokenizers & SMuT-Omni v2.3'
+directly from the verified A100-SXM4-40GB and RTX 5090 JSON result ledgers.
 
 Produces both crisp vector SVG (for Typst/LaTeX PDF embedding) and 300-DPI PNG
 (for GitHub README rendering) using a colorblind-safe Okabe-Ito palette.
@@ -371,16 +371,101 @@ def fig4_video_codec_fovea(c06: dict) -> None:
     save_fig(fig, "fig4_video_codec_fovea")
 
 
+def fig5_smut_v23_omni(bench: dict, abl: dict) -> None:
+    """SMuT-Omni v2.3 RTX 5090 benchmarks & post-merger 2D RoPE / ConvNeXt ablations."""
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(11.4, 3.45), dpi=150)
+
+    # Panel A: Resolution Latency & P-Frame Speedup (Qwen4 ViT vs SMuT-Omni v2.3)
+    res_keys = [("1080p", "1080p"), ("1440p", "1440p"), ("4k", "4K")]
+    x = np.arange(len(res_keys))
+    w = 0.26
+    q4_ms = [bench["screenspot_resolutions"][k]["qwen4_vit_ms"] for k, _ in res_keys]
+    if_ms = [bench["screenspot_resolutions"][k]["smut_omni_iframe_ms"] for k, _ in res_keys]
+    pf_ms = [bench["screenspot_resolutions"][k]["smut_omni_pframe_ms"] for k, _ in res_keys]
+    spds = [bench["screenspot_resolutions"][k]["speedup_pframe_vs_qwen4"] for k, _ in res_keys]
+
+    ax1.bar(x - w, q4_ms, width=w, color=C_GRAY, edgecolor=C_DARK, linewidth=0.5, label="Qwen4 ViT (dense)")
+    ax1.bar(x, if_ms, width=w, color=C_SKY, edgecolor=C_DARK, linewidth=0.5, label="SMuT v2.3 I-frame")
+    bars_pf = ax1.bar(x + w, pf_ms, width=w, color=C_BLUE, edgecolor=C_DARK, linewidth=0.5, label="SMuT v2.3 P-frame (5% dirty)")
+    ax1.set_yscale("log")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl for _, lbl in res_keys], fontsize=8.4)
+    ax1.set_ylabel("Latency (ms, log scale)")
+    ax1.set_title("A. RTX 5090 Latency (135.5× KV Comp.)")
+    ax1.set_ylim(10, 4200)
+    ax1.grid(axis="y", linestyle=":")
+    ax1.set_axisbelow(True)
+    for b, spd in zip(bars_pf, spds):
+        ax1.text(b.get_x() + b.get_width() / 2, b.get_height() * 1.15, f"{spd:.2f}×", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_BLUE)
+    ax1.legend(loc="upper left", fontsize=6.8)
+    ax1.spines[["top", "right"]].set_visible(False)
+
+    # Panel B: Post-Merger UI/OCR 1600-Step Ablation (max_side=1024, val=32)
+    rows = abl["post_merger_ui_ocr_1600step"]["runs"]
+    x2 = np.arange(len(rows))
+    short_labels = ["v2.1\nNo RoPE\nshift=0", "v2.2\nLocal RoPE\nshift=4", "v2.3\nGlobal+Local\nRoPE shift=0"]
+    cos_vals = [r["val_cos"] for r in rows]
+    mse_vals = [r["val_mse"] * 1000.0 for r in rows]  # x1e-3
+    bar_colors = [C_GRAY, C_ORANGE, C_GREEN]
+
+    bars2 = ax2.bar(x2, cos_vals, width=0.52, color=bar_colors, edgecolor=C_DARK, linewidth=0.5)
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(short_labels, fontsize=7.5)
+    ax2.set_ylabel("Post-Merger Val Cosine")
+    ax2.set_title("B. UI/OCR RoPE Ablation (max_side=1024)")
+    ax2.set_ylim(0.68, 0.87)
+    ax2.grid(axis="y", linestyle=":")
+    ax2.set_axisbelow(True)
+    for b, cv, mv in zip(bars2, cos_vals, mse_vals):
+        ax2.text(b.get_x() + b.get_width() / 2, cv + 0.004, f"{cv:.4f}\n(MSE {mv:.2f}e-3)", ha="center", va="bottom", fontsize=7.1, fontweight="bold")
+    ax2.spines[["top", "right"]].set_visible(False)
+
+    # Panel C: Pre-Merger Retrieval, PE-Spatial 3D Retention & LibriSpeech AuT Cos
+    proto = bench["screenspot_pre_merger_prototype_retrieval"]
+    metrics = [
+        ("Proto Retr.\nAll (768p)", proto["qwen4_base_vit_all_pct"], proto["smut_omni_v23_all_pct"]),
+        ("Proto Retr.\n4K-src", proto["qwen4_4k_source_pct"], proto["smut_omni_v23_4k_source_pct"]),
+        ("PE-Spatial\n3D R²*", bench["pe_spatial_3d_probe"]["qwen4_base_vit_r2_pct"], bench["pe_spatial_3d_probe"]["smut_omni_v23_r2_pct"]),
+        ("LibriSpeech\nAuT Cos", 100.0, bench["librispeech_audio"]["librispeech_aut_cosine_pct"]),
+    ]
+    x3 = np.arange(len(metrics))
+    w3 = 0.34
+    q_vals = [m[1] for m in metrics]
+    s_vals = [m[2] for m in metrics]
+    b_q = ax3.bar(x3 - w3 / 2, q_vals, width=w3, color=C_GRAY, edgecolor=C_DARK, linewidth=0.5, label="Qwen4 ViT / 32L AuT (1060M)")
+    b_s = ax3.bar(x3 + w3 / 2, s_vals, width=w3, color=C_VERMILION, edgecolor=C_DARK, linewidth=0.5, label="SMuT-Omni v2.3 (420M, 2.52×)")
+    ax3.set_xticks(x3)
+    ax3.set_xticklabels([m[0] for m in metrics], fontsize=7.2)
+    ax3.set_ylabel("Score / Fidelity (%)")
+    ax3.set_title("C. Retrieval, 3D Probe & Audio Fidelity")
+    ax3.set_ylim(0, 132)
+    ax3.grid(axis="y", linestyle=":")
+    ax3.set_axisbelow(True)
+    for i, (b, v) in enumerate(zip(b_q, q_vals)):
+        lbl = "100\n(ref)" if i == 3 else f"{v:.1f}"
+        ax3.text(b.get_x() + b.get_width() / 2, v + 1.8, lbl, ha="center", va="bottom", fontsize=6.4, color=C_DARK)
+    for b, v in zip(b_s, s_vals):
+        ax3.text(b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.1f}", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=C_VERMILION)
+    ax3.legend(loc="upper left", fontsize=6.6)
+    ax3.spines[["top", "right"]].set_visible(False)
+
+    fig.tight_layout(w_pad=1.5)
+    save_fig(fig, "fig5_smut_v23_omni")
+
+
 def main() -> None:
     c02 = load_json("c02_a100_4k.json")
     c03 = load_json("c03_a100_audio.json")
     c06 = load_json("c06_a100_delta_video.json")
+    bench_v23 = load_json("smut_v23_rtx5090_bench.json")
+    abl_v23 = load_json("smut_v23_ablations.json")
 
     fig1_unified_overview(c02, c03, c06)
     fig2_vision_4k_pareto(c02)
     fig3_audio_scaling(c03)
     fig4_video_codec_fovea(c06)
-    print("Generated 4 figures (SVG + 300-DPI PNG) in", FIG)
+    fig5_smut_v23_omni(bench_v23, abl_v23)
+    print("Generated 5 figures (SVG + 300-DPI PNG) in", FIG)
 
 
 if __name__ == "__main__":

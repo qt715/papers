@@ -1,0 +1,249 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "resolutions": {
+    "1080p": {
+      "hw": [
+        1088,
+        1920
+      ],
+      "qwen4_vit": {
+        "B1": {
+          "ms": 110.3,
+          "agg_fps": 9.07
+        },
+        "B2": {
+          "ms": 209.07,
+          "agg_fps": 9.57
+        },
+        "B4": {
+          "ms": 417.35,
+          "agg_fps": 9.58
+        }
+      },
+      "smut_omni_v23_packed_local21l": {
+        "dirty_5pct": {
+          "n_dirty_windows_per_frame": 7,
+          "n_total_windows": 135,
+          "by_concurrency": {
+            "N1": {
+              "total_dirty_windows": 7,
+              "local_21l_batch_ms": 4.58,
+              "local_21l_agg_fps": 218.2,
+              "state_kv_gib": 0.007,
+              "state_local_out_bf16_gib": 0.018,
+              "state_total_gib": 0.024,
+              "qwen4_dense_kv_gib": 0.95
+            },
+            "N8": {
+              "total_dirty_windows": 56,
+              "local_21l_batch_ms": 17.61,
+              "local_21l_agg_fps": 454.3,
+              "state_kv_gib": 0.056,
+              "state_local_out_bf16_gib": 0.14,
+              "state_total_gib": 0.196,
+              "qwen4_dense_kv_gib": 7.56
+            },
+            "N32": {
+              "total_dirty_windows": 224,
+              "local_21l_batch_ms": 76.46,
+              "local_21l_agg_fps": 418.5,
+              "state_kv_gib": 0.223,
+              "state_local_out_bf16_gib": 0.56,
+              "state_total_gib": 0.784,
+              "qwen4_dense_kv_gib": 30.26
+            },
+            "N64": {
+              "total_dirty_windows": 448,
+              "local_21l_batch_ms": 175.7,
+              "local_21l_agg_fps": 364.3,
+              "state_kv_gib": 0.446,
+              "state_local_out_bf16_gib": 1.121,
+              "state_total_gib": 1.567,
+              "qwen4_dense_kv_gib": 60.51
+            },
+            "N128": {
+              "total_dirty_windows": 896,
+              "local_21l_batch_ms": 416.39,
+              "local_21l_agg_fps": 307.4,
+              "state_kv_gib": 0.893,
+              "state_local_out_bf16_gib": 2.241,
+              "state_total_gib": 3.134,
+              "qwen4_dense_kv_gib": 121.03
+            }
+          }
+        },
+        "dirty_36pct": {
+          "n_dirty_windows_per_frame": 49,
+          "n_total_windows": 135,
+          "by_concurrency": {
+            "N1": {
+              "total_dirty_windows": 49,
+              "local_21l_batch_ms": 16.14,
+              "local_21l_agg_fps": 62.0,
+              "state_kv_gib": 0.007,
+              "state_local_out_bf16_gib": 0.018,
+              "state_total_gib": 0.024,
+              "qwen4_dense_kv_gib": 0.95
+            },
+            "N8": {
+              "total_dirty_windows": 392,
+              "local_21l_batch_ms": 175.53,
+              "local_21l_agg_fps": 45.6,
+              "state_kv_gib": 0.056,
+              "state_local_out_bf16_gib": 0.14,
+              "state_total_gib": 0.196,
+              "qwen4_dense_kv_gib": 7.56
+            },
+            "N32": {
+              "total_dirty_windows": 1568,
+              "local_21l_batch_ms": 730.29,
+              "local_21l_agg_fps": 43.8,
+              "state_kv_gib": 0.223,
+              "state_local_out_bf16_gib": 0.56,
+              "state_total_gib": 0.784,
+              "qwen4_dense_kv_gib": 30.26
+            },
+            "N64": {
+              "total_dirty_windows": 3136,
+              "local_21l_batch_ms": 1505.03,
+              "local_21l_agg_fps": 42.5,
+              "state_kv_gib": 0.446,
+              "state_local_out_bf16_gib": 1.121,
+              "state_total_gib": 1.567,
+              "qwen4_dense_kv_gib": 60.51
+            },
+            "N128": {
+              "total_dirty_windows": 6272,
+              "local_21l_batch_ms": 2748.49,
+              "local_21l_agg_fps": 46.6,
+              "state_kv_gib": 0.893,
+              "state_local_out_bf16_gib": 2.241,
+              "state_total_gib": 3.134,
+              "qwen4_dense_kv_gib": 121.03
+            }
+          }
+        }
+      }
+    },
+    "4k": {
+      "hw": [
+        2160,
+        3840
+      ],
+      "qwen4_vit": {
+        "B1": {
+          "ms": 1125.79,
+          "agg_fps": 0.89
+        },
+        "B2": {
+          "ms": 2211.5,
+          "agg_fps": 0.9
+        }
+      },
+      "smut_omni_v23_packed_local21l": {
+        "dirty_5pct": {
+          "n_dirty_windows_per_frame": 26,
+          "n_total_windows": 510,
+          "by_concurrency": {
+            "N1": {
+              "total_dirty_windows": 26,
+              "local_21l_batch_ms": 10.7,
+              "local_21l_agg_fps": 93.4,
+              "state_kv_gib": 0.028,
+              "state_local_out_bf16_gib": 0.07,
+              "state_total_gib": 0.097,
+              "qwen4_dense_kv_gib": 3.75
+            },
+            "N8": {
+              "total_dirty_windows": 208,
+              "local_21l_batch_ms": 71.94,
+              "local_21l_agg_fps": 111.2,
+              "state_kv_gib": 0.222,
+              "state_local_out_bf16_gib": 0.556,
+              "state_total_gib": 0.778,
+              "qwen4_dense_kv_gib": 30.03
+            },
+            "N32": {
+              "total_dirty_windows": 832,
+              "local_21l_batch_ms": 352.97,
+              "local_21l_agg_fps": 90.7,
+              "state_kv_gib": 0.886,
+              "state_local_out_bf16_gib": 2.225,
+              "state_total_gib": 3.111,
+              "qwen4_dense_kv_gib": 120.14
+            },
+            "N64": {
+              "total_dirty_windows": 1664,
+              "local_21l_batch_ms": 702.32,
+              "local_21l_agg_fps": 91.1,
+              "state_kv_gib": 1.773,
+              "state_local_out_bf16_gib": 4.449,
+              "state_total_gib": 6.222,
+              "qwen4_dense_kv_gib": 240.27
+            },
+            "N128": {
+              "total_dirty_windows": 3328,
+              "local_21l_batch_ms": 1486.96,
+              "local_21l_agg_fps": 86.1,
+              "state_kv_gib": 3.546,
+              "state_local_out_bf16_gib": 8.899,
+              "state_total_gib": 12.445,
+              "qwen4_dense_kv_gib": 480.54
+            }
+          }
+        },
+        "dirty_36pct": {
+          "n_dirty_windows_per_frame": 185,
+          "n_total_windows": 510,
+          "by_concurrency": {
+            "N1": {
+              "total_dirty_windows": 185,
+              "local_21l_batch_ms": 68.03,
+              "local_21l_agg_fps": 14.7,
+              "state_kv_gib": 0.028,
+              "state_local_out_bf16_gib": 0.07,
+              "state_total_gib": 0.097,
+              "qwen4_dense_kv_gib": 3.75
+            },
+            "N8": {
+              "total_dirty_windows": 1480,
+              "local_21l_batch_ms": 629.59,
+              "local_21l_agg_fps": 12.7,
+              "state_kv_gib": 0.222,
+              "state_local_out_bf16_gib": 0.556,
+              "state_total_gib": 0.778,
+              "qwen4_dense_kv_gib": 30.03
+            },
+            "N32": {
+              "total_dirty_windows": 5920,
+              "local_21l_batch_ms": 2502.82,
+              "local_21l_agg_fps": 12.8,
+              "state_kv_gib": 0.886,
+              "state_local_out_bf16_gib": 2.225,
+              "state_total_gib": 3.111,
+              "qwen4_dense_kv_gib": 120.14
+            },
+            "N64": {
+              "total_dirty_windows": 11840,
+              "local_21l_batch_ms": 5023.58,
+              "local_21l_agg_fps": 12.7,
+              "state_kv_gib": 1.773,
+              "state_local_out_bf16_gib": 4.449,
+              "state_total_gib": 6.222,
+              "qwen4_dense_kv_gib": 240.27
+            },
+            "N128": {
+              "total_dirty_windows": 23680,
+              "local_21l_batch_ms": 10026.71,
+              "local_21l_agg_fps": 12.8,
+              "state_kv_gib": 3.546,
+              "state_local_out_bf16_gib": 8.899,
+              "state_total_gib": 12.445,
+              "qwen4_dense_kv_gib": 480.54
+            }
+          }
+        }
+      }
+    }
+  }
+}
